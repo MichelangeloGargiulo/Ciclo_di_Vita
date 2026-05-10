@@ -1,0 +1,476 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brg:#7A1530;--dbrg:#5A0F23;--gold:#C49A2E;--lgold:#F5E8C0;
+  --near-black:#2A1A1E;--muted:#BFB8B5;--lpink:#EAD5D5;
+  --green:#1A6B4A;--white:#fff
+}
+body{font-family:'Calibri',sans-serif}
+.app{max-width:720px;margin:0 auto}
+.top{background:var(--brg);padding:10px 18px;display:flex;align-items:center;justify-content:space-between}
+.top-l .brand{font-size:10px;color:var(--gold);letter-spacing:1px;font-weight:700}
+.top-l .title{font-size:15px;color:var(--white);font-weight:700}
+.top-r{background:var(--gold);color:var(--brg);font-size:10px;font-weight:700;padding:4px 12px;border-radius:2px}
+.gold-bar{height:4px;background:var(--gold)}
+.prog{height:3px;background:#e8d8d8}
+.prog-fill{height:3px;background:var(--gold);transition:width .4s}
+
+.tabs{display:flex;border-bottom:1px solid #e8d8d8;background:var(--white)}
+.tab{flex:1;padding:9px 4px;font-size:10px;text-align:center;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;font-family:'Calibri',sans-serif}
+.tab.active{color:var(--brg);border-bottom:2px solid var(--gold);font-weight:700}
+.tab.done{color:var(--green)}
+.tab i{display:block;font-size:16px;margin-bottom:2px}
+
+.section{padding:14px 16px;display:none;background:var(--white)}
+.section.active{display:block}
+
+.q{background:#fafafa;border:0.5px solid #e8d8d8;border-left:3px solid var(--brg);padding:10px 12px;margin-bottom:9px;display:grid;grid-template-columns:28px 1fr;gap:0 10px}
+.q-num{background:var(--brg);color:var(--white);font-size:8px;font-weight:700;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:2px;margin-top:2px}
+.q-label{font-size:11px;font-weight:700;color:var(--near-black);margin-bottom:3px}
+.q-guide{font-size:9.5px;color:var(--muted);margin-bottom:7px;font-style:italic}
+.q-input{width:100%;padding:6px 8px;font-size:12px;border:0.5px solid #ccc;font-family:'Calibri',sans-serif;color:var(--near-black);background:var(--white);outline:none}
+.q-input:focus{border-color:var(--gold)}
+select.q-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23888' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+
+.tip{background:var(--lgold);border-left:3px solid var(--gold);padding:8px 12px;font-size:9.5px;color:var(--near-black);margin-top:4px;font-style:italic}
+
+.netto-box{background:#f0f7f0;border:0.5px solid #a5d6a7;border-left:3px solid var(--green);padding:10px 12px;margin:6px 0}
+.netto-label{font-size:9px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.netto-val{font-size:20px;font-weight:700;color:#1B5E20}
+
+.nav{display:flex;gap:8px;padding:12px 16px;background:#f9f5f0;border-top:0.5px solid #e8d8d8}
+.btn-back{flex:1;padding:9px;background:transparent;border:0.5px solid #ccc;font-family:'Calibri',sans-serif;font-size:12px;cursor:pointer;color:var(--near-black)}
+.btn-next{flex:2;padding:9px;background:var(--brg);color:var(--white);border:none;font-family:'Calibri',sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.btn-next:hover{background:var(--dbrg)}
+
+/* Result section */
+.kpi-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.kpi{background:#fafafa;border:0.5px solid #e8d8d8;border-top:3px solid var(--brg);padding:10px;text-align:center}
+.kpi-val{font-size:20px;font-weight:700;color:var(--brg);font-family:'Calibri',sans-serif}
+.kpi-lbl{font-size:9px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.4px}
+
+.sc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.sc{border:0.5px solid #e8d8d8;padding:10px}
+.sc-title{font-size:10px;font-weight:700;padding:5px 8px;margin:-10px -10px 8px -10px;color:var(--white)}
+.sc-line{display:flex;justify-content:space-between;font-size:9.5px;color:var(--near-black);padding:3px 0;border-bottom:0.5px solid #eee}
+.sc-line:last-child{border:none}
+.sc-val{font-weight:700}
+
+.export-btn{width:100%;padding:12px;background:var(--green);color:var(--white);border:none;font-family:'Calibri',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px}
+.export-btn:hover{background:#145a3a}
+.export-btn.gold{background:var(--gold);color:var(--brg)}
+.export-btn.gold:hover{background:#b8912a}
+
+.footer-bar{background:var(--near-black);padding:7px 16px;display:flex;justify-content:space-between;font-size:8px;color:var(--muted)}
+.dots{display:flex;gap:5px;justify-content:center;padding:7px}
+.dot{width:6px;height:6px;border-radius:50%;background:#e0d0d0}
+.dot.active{background:var(--gold);width:18px;border-radius:3px}
+.dot.done{background:var(--green)}
+canvas{width:100%!important;height:160px!important}
+.curve-box{border:0.5px solid #e8d8d8;padding:12px;margin-bottom:12px}
+.curve-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:9px;color:var(--muted)}
+.curve-legend span b{font-size:13px;vertical-align:middle}
+</style>
+
+<h2 class="sr-only">ITAS Welfare Specialist – Questionario digitale con export Excel diretto</h2>
+
+<div class="app">
+  <div class="top">
+    <div class="top-l">
+      <div class="brand">ITAS MUTUA  ·  WELFARE SPECIALIST</div>
+      <div class="title">Analisi Ciclo di Vita – Modigliani</div>
+    </div>
+    <div class="top-r">STRUMENTO DIGITALE</div>
+  </div>
+  <div class="gold-bar"></div>
+  <div class="prog"><div class="prog-fill" id="pf" style="width:20%"></div></div>
+
+  <div class="tabs">
+    <div class="tab active" id="t0" onclick="go(0)"><i class="ti ti-user" aria-hidden="true"></i>Anagrafica</div>
+    <div class="tab" id="t1" onclick="go(1)"><i class="ti ti-coin" aria-hidden="true"></i>Reddito</div>
+    <div class="tab" id="t2" onclick="go(2)"><i class="ti ti-building-bank" aria-hidden="true"></i>Patrimonio</div>
+    <div class="tab" id="t3" onclick="go(3)"><i class="ti ti-target" aria-hidden="true"></i>Obiettivi</div>
+    <div class="tab" id="t4" onclick="go(4)"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Export Excel</div>
+  </div>
+
+  <!-- S0 -->
+  <div class="section active" id="s0">
+    <div class="q"><div class="q-num">1</div><div><div class="q-label">Età del cliente</div><div class="q-guide">Inserire l'età in anni (es. 42)</div><input class="q-input" type="number" id="eta" min="18" max="90" placeholder="es. 42"></div></div>
+    <div class="q"><div class="q-num">2</div><div><div class="q-label">Sesso</div><div class="q-guide">Selezionare</div><select class="q-input" id="sesso"><option value="">— Seleziona —</option><option value="M">M — Maschio</option><option value="F">F — Femmina</option></select></div></div>
+    <div class="q"><div class="q-num">3</div><div><div class="q-label">Stato civile</div><div class="q-guide">1=Celibe/Nubile  2=Coniugato  3=Separato  4=Vedovo</div><select class="q-input" id="stato"><option value="">— Seleziona —</option><option value="1">1 — Celibe / Nubile</option><option value="2">2 — Coniugato/a</option><option value="3">3 — Separato/Divorziato</option><option value="4">4 — Vedovo/a</option></select></div></div>
+    <div class="q"><div class="q-num">4</div><div><div class="q-label">Figli a carico</div><div class="q-guide">Numero intero (es. 2)</div><input class="q-input" type="number" id="figli" min="0" max="10" placeholder="es. 2"></div></div>
+    <div class="q"><div class="q-num">5</div><div><div class="q-label">Profilo lavorativo</div><div class="q-guide">1=Dipendente  2=Libero prof.  3=Imprenditore  4=Pensionato</div><select class="q-input" id="lavoro"><option value="">— Seleziona —</option><option value="1">1 — Dipendente</option><option value="2">2 — Libero professionista</option><option value="3">3 — Imprenditore</option><option value="4">4 — Pensionato</option></select></div></div>
+    <div class="q"><div class="q-num">6</div><div><div class="q-label">Anni mancanti alla pensione</div><div class="q-guide">Stima (es. 20). Se già pensionato: 0</div><input class="q-input" type="number" id="anni_p" min="0" max="50" placeholder="es. 20"></div></div>
+    <div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i> «Per posizionarla sulla curva del ciclo di vita, mi conferma l'anno di nascita?»</div>
+  </div>
+
+  <!-- S1 -->
+  <div class="section" id="s1">
+    <div class="q"><div class="q-num">7</div><div><div class="q-label">Reddito netto mensile (€)</div><div class="q-guide">Solo reddito principale, netto</div><input class="q-input" type="number" id="reddito" min="0" placeholder="es. 2500"></div></div>
+    <div class="q"><div class="q-num">8</div><div><div class="q-label">Altri redditi mensili netti (€)</div><div class="q-guide">Affitti, dividendi, rendite</div><input class="q-input" type="number" id="altri_r" min="0" placeholder="es. 300"></div></div>
+    <div class="q"><div class="q-num">9</div><div><div class="q-label">Reddito mensile partner (€)</div><div class="q-guide">Se applicabile, altrimenti 0</div><input class="q-input" type="number" id="partner" min="0" placeholder="es. 1800"></div></div>
+    <div class="q"><div class="q-num">10</div><div><div class="q-label">Spese fisse mensili totali (€)</div><div class="q-guide">Affitto/mutuo, bollette, assicurazioni, rate</div><input class="q-input" type="number" id="spese" min="0" placeholder="es. 1500"></div></div>
+    <div class="q"><div class="q-num">11</div><div><div class="q-label">Risparmio mensile attuale (€)</div><div class="q-guide">Quanto rimane concretamente sul conto?</div><input class="q-input" type="number" id="risparmio" min="0" placeholder="es. 400"></div></div>
+    <div class="q"><div class="q-num">12</div><div><div class="q-label">Aliquota fiscale media (%)</div><div class="q-guide">Es. 27 per fascia medio-alta IRPEF</div><input class="q-input" type="number" id="aliquota" min="0" max="50" placeholder="es. 27"></div></div>
+    <div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i> «In un mese normale, cosa rimane sul conto alla fine?» — evitare cifre aspirazionali.</div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section" id="s2">
+    <div class="q"><div class="q-num">13</div><div><div class="q-label">Patrimonio immobiliare (€)</div><div class="q-guide">Valore di mercato stimato (inclusa prima casa)</div><input class="q-input" type="number" id="immob" min="0" placeholder="es. 250000"></div></div>
+    <div class="q"><div class="q-num">14</div><div><div class="q-label">Patrimonio finanziario (€)</div><div class="q-guide">Conti, fondi, ETF, titoli, polizze rivalutabili</div><input class="q-input" type="number" id="fin" min="0" placeholder="es. 40000"></div></div>
+    <div class="q"><div class="q-num">15</div><div><div class="q-label">Patrimonio previdenziale (€)</div><div class="q-guide">Fondi pensione, PIP, TFR maturato</div><input class="q-input" type="number" id="prev" min="0" placeholder="es. 25000"></div></div>
+    <div class="q" style="border-left-color:#C62828"><div class="q-num" style="background:#C62828">16</div><div><div class="q-label">Mutuo residuo (€)</div><div class="q-guide">Debito ipotecario ancora da rimborsare. 0 se assente.</div><input class="q-input" type="number" id="mutuo" min="0" placeholder="es. 80000"></div></div>
+    <div class="q" style="border-left-color:#C62828"><div class="q-num" style="background:#C62828">17</div><div><div class="q-label">Altri debiti (€)</div><div class="q-guide">Prestiti personali, finanziamenti, carte rateali</div><input class="q-input" type="number" id="debiti" min="0" placeholder="es. 5000"></div></div>
+    <div class="netto-box">
+      <div class="netto-label"><i class="ti ti-calculator" aria-hidden="true"></i> Patrimonio netto — calcolato automaticamente</div>
+      <div class="netto-val" id="netto_v">— inserire i dati sopra —</div>
+    </div>
+    <div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i> «Ha mai fatto una fotografia completa del suo patrimonio?»</div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section" id="s3">
+    <div class="q"><div class="q-num">19</div><div><div class="q-label">Orizzonte temporale</div><div class="q-guide">1=Breve (&lt;3a)  2=Medio (3–7a)  3=Lungo (&gt;7a)</div><select class="q-input" id="orizzonte"><option value="">— Seleziona —</option><option value="1">1 — Breve (meno di 3 anni)</option><option value="2">2 — Medio (3–7 anni)</option><option value="3">3 — Lungo (oltre 7 anni)</option></select></div></div>
+    <div class="q"><div class="q-num">20</div><div><div class="q-label">Propensione al rischio</div><div class="q-guide">1=Conservativo  2=Moderato  3=Dinamico  4=Aggressivo</div><select class="q-input" id="rischio"><option value="">— Seleziona —</option><option value="1">1 — Conservativo</option><option value="2">2 — Moderato</option><option value="3">3 — Dinamico</option><option value="4">4 — Aggressivo</option></select></div></div>
+    <div class="q"><div class="q-num">21</div><div><div class="q-label">Obiettivo primario</div><div class="q-guide">1=Pensione  2=Casa  3=Istruz.figli  4=Protezione  5=Crescita</div><select class="q-input" id="obiettivo"><option value="">— Seleziona —</option><option value="1">1 — Pensione integrativa</option><option value="2">2 — Acquisto / miglioramento casa</option><option value="3">3 — Istruzione dei figli</option><option value="4">4 — Protezione e copertura rischi</option><option value="5">5 — Crescita del patrimonio</option></select></div></div>
+    <div class="q"><div class="q-num">22</div><div><div class="q-label">Importo obiettivo (€)</div><div class="q-guide">Capitale da raggiungere o proteggere</div><input class="q-input" type="number" id="target" min="0" placeholder="es. 200000"></div></div>
+    <div class="q"><div class="q-num">23</div><div><div class="q-label">Disponibilità mensile piano (€)</div><div class="q-guide">Quanto può destinare ogni mese al piano?</div><input class="q-input" type="number" id="dispo" min="0" placeholder="es. 250"></div></div>
+    <div class="q"><div class="q-num">24</div><div><div class="q-label">Evento finanziario atteso</div><div class="q-guide">1=Nessuno  2=Eredità  3=TFR  4=Vendita immobile  5=Altro</div><select class="q-input" id="evento"><option value="">— Seleziona —</option><option value="1">1 — Nessuno</option><option value="2">2 — Eredità prevista</option><option value="3">3 — Liquidazione TFR</option><option value="4">4 — Vendita immobile</option><option value="5">5 — Altro</option></select></div></div>
+    <div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i> «Se potesse fare una sola cosa per il suo futuro finanziario, quale sarebbe?»</div>
+  </div>
+
+  <!-- S4 EXPORT -->
+  <div class="section" id="s4">
+    <div class="kpi-row" id="kpiRow"></div>
+    <div class="curve-box">
+      <div style="font-size:11px;font-weight:700;color:var(--near-black);margin-bottom:8px">Curva di Modigliani — Ciclo di vita del cliente</div>
+      <canvas id="ch"></canvas>
+      <div class="curve-legend">
+        <span><b style="color:#7A1530">—</b> Reddito</span>
+        <span><b style="color:#C49A2E">—</b> Consumo</span>
+        <span><b style="color:#1A6B4A">—</b> Risparmio accumulato</span>
+        <span><b style="color:#C62828">- -</b> Debiti</span>
+      </div>
+    </div>
+    <div class="sc-row" id="scRow"></div>
+    <button class="export-btn" id="exportBtn" onclick="exportExcel()">
+      <i class="ti ti-file-spreadsheet" aria-hidden="true"></i>
+      Scarica Excel pre-compilato  — ITAS_Modigliani_[Cliente].xlsx
+    </button>
+    <button class="export-btn gold" onclick="sendPrompt('Genera un piano consulenziale su misura ITAS basato su questo profilo cliente con la curva di Modigliani e i tre scenari')">
+      <i class="ti ti-sparkles" aria-hidden="true"></i>
+      Genera piano consulenziale con IA ↗
+    </button>
+  </div>
+
+  <div class="nav" id="navBar">
+    <button class="btn-back" id="bBack" style="display:none" onclick="go(cur-1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Indietro</button>
+    <button class="btn-next" id="bNext" onclick="go(cur+1)">Continua <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="footer-bar">
+    <span>ITAS Mutua – Formazione Welfare Specialist 2025</span>
+    <span>Strumento Diagnostico Digitale</span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+let cur = 0;
+const STEPS = 5;
+let chartInst = null;
+
+const v = id => parseFloat(document.getElementById(id)?.value) || 0;
+const s = id => document.getElementById(id)?.value || '';
+
+// Netto live update
+['immob','fin','prev','mutuo','debiti'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', () => {
+    const n = v('immob')+v('fin')+v('prev')-v('mutuo')-v('debiti');
+    const el = document.getElementById('netto_v');
+    el.textContent = '€ ' + Math.round(n).toLocaleString('it-IT');
+    el.style.color = n >= 0 ? '#1B5E20' : '#C62828';
+  });
+});
+
+function dots(){
+  const c = document.getElementById('dots');
+  c.innerHTML = '';
+  for(let i=0;i<STEPS;i++){
+    const d = document.createElement('div');
+    d.className = 'dot'+(i===cur?' active':i<cur?' done':'');
+    c.appendChild(d);
+  }
+}
+
+function go(n){
+  if(n<0||n>=STEPS) return;
+  document.getElementById('s'+cur).classList.remove('active');
+  document.getElementById('t'+cur).classList.remove('active');
+  if(cur<n) document.getElementById('t'+cur).classList.add('done');
+  cur = n;
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('t'+cur).classList.add('active');
+  document.getElementById('bBack').style.display = cur===0?'none':'block';
+  document.getElementById('bNext').style.display = cur===STEPS-1?'none':'block';
+  document.getElementById('pf').style.width = Math.round((cur+1)/STEPS*100)+'%';
+  dots();
+  if(cur===4) buildResults();
+}
+
+function fmtE(n){ return '€ '+Math.round(n).toLocaleString('it-IT'); }
+
+function fv(pv,pmt,r,n){
+  if(r===0) return pv+pmt*n;
+  return pv*Math.pow(1+r,n)+pmt*(Math.pow(1+r,n)-1)/r;
+}
+
+function calcCurve(){
+  const red = v('reddito') || 2000;
+  const ris = v('risparmio');
+  const netto = v('immob')+v('fin')+v('prev')-v('mutuo')-v('debiti');
+  const totDeb = Math.max(0, v('mutuo')+v('debiti'));
+  const ages=[], rv=[], cv=[], sv=[], dv=[];
+  for(let age=20;age<=80;age+=2){
+    ages.push(age);
+    const r = age<25?red*0.15:(age<65?red*(1-Math.pow((age-45)/25,2)*0.6):red*0.35);
+    const c = age<25?red*0.18:(age<65?red*(0.55+(age-25)*0.004):red*(0.80+(age-65)*0.015));
+    const s2 = age<=20?-totDeb*0.8:(age<25?-totDeb*(0.8-(age-20)*0.15):
+      age<65?netto*Math.max(0,(age-25)/40)+ris*12*Math.max(0,age-25):
+      Math.max(0,netto-ris*12*Math.max(0,(age-65)*1.5)));
+    const d = age<25?-totDeb*(1+(age-20)*0.15):(age<35?-totDeb*Math.max(0,1-(age-25)*0.08):
+      age<65?0:-totDeb*0.1*Math.max(0,age-65));
+    rv.push(Math.round(r)); cv.push(Math.round(c));
+    sv.push(Math.round(s2)); dv.push(Math.round(d));
+  }
+  return {ages,rv,cv,sv,dv};
+}
+
+function buildResults(){
+  const netto = v('immob')+v('fin')+v('prev')-v('mutuo')-v('debiti');
+  const anni = v('anni_p')||25;
+  const target = v('target');
+  const gap = v('reddito')*12*0.65;
+  const risp_nec = anni>0 ? Math.round(target/(anni*12)) : 0;
+
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi"><div class="kpi-val">${fmtE(netto)}</div><div class="kpi-lbl">Patrimonio netto</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:#C62828">${fmtE(gap)}</div><div class="kpi-lbl">Gap pensionistico/a</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:#1A6B4A">${fmtE(risp_nec)}</div><div class="kpi-lbl">Risparmio mensile ideale</div></div>
+  `;
+
+  const {ages,rv,cv,sv,dv} = calcCurve();
+  const ctx = document.getElementById('ch').getContext('2d');
+  if(chartInst) chartInst.destroy();
+  chartInst = new Chart(ctx,{
+    type:'line',
+    data:{labels:ages,datasets:[
+      {data:rv,borderColor:'#7A1530',borderWidth:2.5,pointRadius:0,tension:.4,fill:false},
+      {data:cv,borderColor:'#C49A2E',borderWidth:2,pointRadius:0,tension:.4,fill:false},
+      {data:sv,borderColor:'#1A6B4A',borderWidth:2,pointRadius:0,tension:.4,fill:{target:'origin',above:'rgba(26,107,74,.1)',below:'rgba(198,40,40,.08)'}},
+      {data:dv,borderColor:'#C62828',borderWidth:1.5,pointRadius:0,tension:.4,fill:false,borderDash:[4,3]},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+      tooltip:{mode:'index',intersect:false,callbacks:{label:c=>['Reddito','Consumo','Risparmio','Debiti'][c.datasetIndex]+': '+fmtE(c.parsed.y)}}},
+      scales:{x:{ticks:{font:{size:9},color:'#888'}},y:{ticks:{font:{size:9},color:'#888',callback:v=>'€'+Math.round(v/1000)+'k'},grid:{color:'rgba(0,0,0,.05)'}}}
+    }
+  });
+
+  const pmt = (v('dispo')||v('risparmio'))*12;
+  const sc = [{l:'Ottimistico',r:0.07,c:'#1A6B4A'},{l:'Base',r:0.04,c:'#7A1530'},{l:'Pessimistico',r:0.01,c:'#C62828'}];
+  document.getElementById('scRow').innerHTML = sc.map(s2=>{
+    const val = fv(netto,pmt,s2.r,20);
+    const ok = target>0 && val>=target;
+    return `<div class="sc"><div class="sc-title" style="background:${s2.c}">${s2.l} — ${Math.round(s2.r*100)}%/a</div>
+      <div class="sc-line"><span>20 anni</span><span class="sc-val">${fmtE(val)}</span></div>
+      <div class="sc-line"><span>vs obiettivo</span><span class="sc-val" style="color:${ok?'#1A6B4A':'#C62828'}">${target>0?(ok?'✓ Raggiunto':'Δ '+fmtE(target-val)):'—'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ─── EXCEL EXPORT ────────────────────────────────────────────────────
+function exportExcel(){
+  const wb = XLSX.utils.book_new();
+
+  // ── Helpers ──────────────────────────────────────────────────────
+  const BRG  = 'FF7A1530';
+  const GOLD = 'FFC49A2E';
+  const NEAR = 'FF2A1A1E';
+  const LGOLD= 'FFF5E8C0';
+  const LRED = 'FFFFEBEE';
+  const LGRN = 'FFE8F5E9';
+  const LBLU = 'FFE3F2FD';
+  const WHITE= 'FFFFFFFF';
+
+  const hStyle = (bg, col='FFFFFFFF', bold=true, sz=11) => ({
+    font:{name:'Calibri',sz,bold,color:{rgb:col}},
+    fill:{patternType:'solid',fgColor:{rgb:bg}},
+    alignment:{vertical:'center',horizontal:'center',wrapText:true},
+    border:{top:{style:'thin',color:{rgb:'FFD0C0C0'}},bottom:{style:'thin',color:{rgb:'FFD0C0C0'}},
+      left:{style:'thin',color:{rgb:'FFD0C0C0'}},right:{style:'thin',color:{rgb:'FFD0C0C0'}}}
+  });
+  const bodyStyle = (bg=WHITE, bold=false, col=NEAR) => ({
+    font:{name:'Calibri',sz:10,bold,color:{rgb:col}},
+    fill:{patternType:'solid',fgColor:{rgb:bg}},
+    alignment:{vertical:'center',horizontal:'left',wrapText:true},
+    border:{top:{style:'thin',color:{rgb:'FFE8E0E0'}},bottom:{style:'thin',color:{rgb:'FFE8E0E0'}},
+      left:{style:'thin',color:{rgb:'FFE8E0E0'}},right:{style:'thin',color:{rgb:'FFE8E0E0'}}}
+  });
+  const numStyle = (bg=WHITE, col=NEAR) => ({
+    ...bodyStyle(bg,false,col),
+    alignment:{vertical:'center',horizontal:'right'},
+    numFmt:'#,##0'
+  });
+
+  function setCell(ws, addr, val, style, numFmt){
+    if(!ws[addr]) ws[addr]={};
+    ws[addr].v = val; ws[addr].s = style;
+    if(typeof val==='number') ws[addr].t='n'; else ws[addr].t='s';
+    if(numFmt) ws[addr].z = numFmt;
+  }
+
+  // ── SHEET 1: PROFILO CLIENTE ──────────────────────────────────────
+  const ws1 = {};
+  const netto = v('immob')+v('fin')+v('prev')-v('mutuo')-v('debiti');
+  const gap_pens = v('reddito')*12*0.65;
+  const anni = v('anni_p')||25;
+  const risp_nec = v('target')>0 ? Math.round(v('target')/(anni*12)) : 0;
+
+  // Title
+  ws1['A1']={v:'ITAS MUTUA – Analisi Ciclo di Vita – Curva di Modigliani',t:'s',s:hStyle(BRG,'FFC49A2E',true,13)};
+  ws1['A2']={v:'Scheda cliente compilata con lo Strumento Diagnostico Digitale ITAS',t:'s',s:hStyle('FF5A0F23',GOLD,false,10)};
+
+  // Section 1
+  ws1['A4']={v:'SEZIONE 1 – DATI ANAGRAFICI',t:'s',s:hStyle(BRG)};
+  ws1['B4']={v:'RISPOSTA',t:'s',s:hStyle(BRG)};
+  const sec1 = [
+    ['Età del cliente',v('eta')||''],
+    ['Sesso',s('sesso')||''],
+    ['Stato civile',['','Celibe/Nubile','Coniugato','Separato','Vedovo'][parseInt(s('stato'))||0]||s('stato')||''],
+    ['Figli a carico',v('figli')||0],
+    ['Profilo lavorativo',['','Dipendente','Libero prof.','Imprenditore','Pensionato'][parseInt(s('lavoro'))||0]||''],
+    ['Anni mancanti alla pensione',v('anni_p')||0],
+  ];
+  sec1.forEach(([q,a],i)=>{
+    const r=5+i, odd=i%2===0;
+    ws1[`A${r}`]={v:q,t:'s',s:bodyStyle(odd?'FFFFF8F0':WHITE,true)};
+    ws1[`B${r}`]={v:a,t:typeof a==='number'?'n':'s',s:bodyStyle(odd?'FFFFF8F0':WHITE)};
+  });
+
+  // Section 2
+  ws1['A12']={v:'SEZIONE 2 – SITUAZIONE REDDITUALE',t:'s',s:hStyle(BRG)};
+  ws1['B12']={v:'VALORE (€)',t:'s',s:hStyle(BRG)};
+  const sec2 = [
+    ['Reddito netto mensile',v('reddito')],['Altri redditi mensili',v('altri_r')],
+    ['Reddito mensile partner',v('partner')],['Spese fisse mensili',v('spese')],
+    ['Risparmio mensile attuale',v('risparmio')],['Reddito netto annuo',v('reddito')*12],
+  ];
+  sec2.forEach(([q,a],i)=>{
+    const r=13+i, odd=i%2===0;
+    ws1[`A${r}`]={v:q,t:'s',s:bodyStyle(odd?'FFF0FFF4':WHITE,true)};
+    ws1[`B${r}`]={v:a,t:'n',s:numStyle(odd?'FFF0FFF4':WHITE),z:'€#,##0'};
+  });
+
+  // Section 3
+  ws1['A20']={v:'SEZIONE 3 – PATRIMONIO E DEBITI',t:'s',s:hStyle(BRG)};
+  ws1['B20']={v:'VALORE (€)',t:'s',s:hStyle(BRG)};
+  const sec3 = [
+    ['Patrimonio immobiliare',v('immob'),'FF'],['Patrimonio finanziario',v('fin'),'FF'],
+    ['Patrimonio previdenziale',v('prev'),'FF'],['Mutuo residuo',v('mutuo'),'RR'],
+    ['Altri debiti',v('debiti'),'RR'],['PATRIMONIO NETTO TOTALE',netto,'NET'],
+  ];
+  sec3.forEach(([q,a,type],i)=>{
+    const r=21+i, odd=i%2===0;
+    const col = type==='RR'?'FFFFEBEE':(type==='NET'?'FFE8F5E9':(odd?'FFF0F4FF':WHITE));
+    ws1[`A${r}`]={v:q,t:'s',s:bodyStyle(col,type==='NET'||type==='RR')};
+    ws1[`B${r}`]={v:a,t:'n',s:numStyle(col,type==='RR'?'FFCC0000':(type==='NET'&&a>=0?'FF1A6B4A':NEAR)),z:'€#,##0'};
+  });
+
+  // Section 4
+  ws1['A28']={v:'SEZIONE 4 – OBIETTIVI E PROPENSIONE AL RISCHIO',t:'s',s:hStyle(BRG)};
+  ws1['B28']={v:'RISPOSTA',t:'s',s:hStyle(BRG)};
+  const sec4 = [
+    ['Orizzonte temporale',['','Breve (<3a)','Medio (3-7a)','Lungo (>7a)'][parseInt(s('orizzonte'))||0]||''],
+    ['Propensione al rischio',['','Conservativo','Moderato','Dinamico','Aggressivo'][parseInt(s('rischio'))||0]||''],
+    ['Obiettivo primario',['','Pensione','Casa','Istruzione','Protezione','Crescita'][parseInt(s('obiettivo'))||0]||''],
+    ['Importo obiettivo (€)',v('target')],
+    ['Disponibilità mensile piano (€)',v('dispo')],
+    ['Evento finanziario atteso',['','Nessuno','Eredità','TFR','Vendita immobile','Altro'][parseInt(s('evento'))||0]||''],
+  ];
+  sec4.forEach(([q,a],i)=>{
+    const r=29+i, odd=i%2===0;
+    ws1[`A${r}`]={v:q,t:'s',s:bodyStyle(odd?'FFFFF8F0':WHITE,true)};
+    const isNum = typeof a==='number';
+    ws1[`B${r}`]={v:a,t:isNum?'n':'s',s:isNum?numStyle(odd?'FFFFF8F0':WHITE):bodyStyle(odd?'FFFFF8F0':WHITE),z:isNum?'€#,##0':undefined};
+  });
+
+  // KPI section
+  ws1['A36']={v:'KPI PIANIFICAZIONE',t:'s',s:hStyle(BRG)};
+  ws1['B36']={v:'VALORE',t:'s',s:hStyle(BRG)};
+  const kpis=[['Patrimonio netto attuale (€)',netto],['Gap pensionistico annuo (€)',gap_pens],
+    ['Risparmio mensile necessario (€)',risp_nec],['Anni al pensionamento',anni],
+    ['Obiettivo patrimoniale (€)',v('target')]];
+  kpis.forEach(([q,a],i)=>{
+    const r=37+i, odd=i%2===0;
+    ws1[`A${r}`]={v:q,t:'s',s:bodyStyle(odd?LGOLD:WHITE,true)};
+    ws1[`B${r}`]={v:a,t:'n',s:numStyle(odd?LGOLD:WHITE),z:'€#,##0'};
+  });
+
+  ws1['!ref']='A1:B42';
+  ws1['!cols']=[{wpx:280},{wpx:160}];
+  ws1['!merges']=[{s:{r:0,c:0},e:{r:0,c:1}},{s:{r:1,c:0},e:{r:1,c:1}}];
+  XLSX.utils.book_append_sheet(wb, ws1, '📋 Profilo Cliente');
+
+  // ── SHEET 2: CURVA MODIGLIANI ─────────────────────────────────────
+  const ws2 = {};
+  ws2['A1']={v:'CURVA DI MODIGLIANI – DATI PROIEZIONE',t:'s',s:hStyle(BRG,'FFC49A2E',true,12)};
+  const hdrs2=['ETÀ','REDDITO (€/mese)','CONSUMO (€/mese)','RISPARMIO ACCUMULATO (€)','DEBITI (€)'];
+  hdrs2.forEach((h,i)=>{ ws2[XLSX.utils.encode_cell({r:2,c:i})]={v:h,t:'s',s:hStyle(BRG)}; });
+
+  const {ages,rv,cv,sv,dv} = calcCurve();
+  ages.forEach((age,i)=>{
+    const r=3+i, odd=i%2===0, bg=odd?'FFFFF8F8':WHITE;
+    ws2[XLSX.utils.encode_cell({r,c:0})]={v:age,t:'n',s:numStyle(bg)};
+    ws2[XLSX.utils.encode_cell({r,c:1})]={v:rv[i],t:'n',s:numStyle(bg),z:'€#,##0'};
+    ws2[XLSX.utils.encode_cell({r,c:2})]={v:cv[i],t:'n',s:numStyle(bg),z:'€#,##0'};
+    ws2[XLSX.utils.encode_cell({r,c:3})]={v:sv[i],t:'n',s:numStyle(sv[i]>=0?LGRN:LRED,sv[i]>=0?'FF1A6B4A':'FFCC0000'),z:'€#,##0'};
+    ws2[XLSX.utils.encode_cell({r,c:4})]={v:dv[i],t:'n',s:numStyle(LRED,'FFCC0000'),z:'€#,##0'};
+  });
+  ws2['!ref']=`A1:E${3+ages.length}`;
+  ws2['!cols']=[{wpx:60},{wpx:130},{wpx:130},{wpx:180},{wpx:130}];
+  ws2['!merges']=[{s:{r:0,c:0},e:{r:0,c:4}}];
+  XLSX.utils.book_append_sheet(wb, ws2, '📈 Curva Modigliani');
+
+  // ── SHEET 3: SCENARI ─────────────────────────────────────────────
+  const ws3 = {};
+  ws3['A1']={v:'SCENARI COMPARATIVI – PROIEZIONE PATRIMONIO',t:'s',s:hStyle(BRG,'FFC49A2E',true,12)};
+  const hdrs3=['ORIZZONTE','OTTIMISTICO (7%)','BASE (4%)','PESSIMISTICO (1%)','TUO SCENARIO'];
+  hdrs3.forEach((h,i)=>{ ws3[XLSX.utils.encode_cell({r:2,c:i})]={v:h,t:'s',s:hStyle(i===1?'FF1A6B4A':i===3?'FF7A1530':BRG)}; });
+  const pmt=(v('dispo')||v('risparmio'))*12;
+  [5,10,15,20,25,30].forEach((yr,i)=>{
+    const r=3+i, odd=i%2===0, bg=odd?'FFFFF8F8':WHITE;
+    const ott=Math.round(fv(netto,pmt,0.07,yr));
+    const base=Math.round(fv(netto,pmt,0.04,yr));
+    const pess=Math.round(fv(netto,pmt,0.01,yr));
+    ws3[XLSX.utils.encode_cell({r,c:0})]={v:`${yr} anni`,t:'s',s:bodyStyle(bg,true)};
+    ws3[XLSX.utils.encode_cell({r,c:1})]={v:ott,t:'n',s:numStyle(LGRN,'FF1A6B4A'),z:'€#,##0'};
+    ws3[XLSX.utils.encode_cell({r,c:2})]={v:base,t:'n',s:numStyle(bg),z:'€#,##0'};
+    ws3[XLSX.utils.encode_cell({r,c:3})]={v:pess,t:'n',s:numStyle(LRED,'FFCC0000'),z:'€#,##0'};
+    ws3[XLSX.utils.encode_cell({r,c:4})]={v:'',t:'s',s:bodyStyle(LBLU)};
+  });
+  ws3['!ref']='A1:E9';
+  ws3['!cols']=[{wpx:90},{wpx:130},{wpx:130},{wpx:130},{wpx:130}];
+  ws3['!merges']=[{s:{r:0,c:0},e:{r:0,c:4}}];
+  XLSX.utils.book_append_sheet(wb, ws3, '🎯 Scenari');
+
+  // ── WRITE FILE ───────────────────────────────────────────────────
+  const nome = (v('eta')?`_eta${v('eta')}`:'')+'_'+new Date().toISOString().slice(0,10);
+  const fn = `ITAS_Modigliani_Cliente${nome}.xlsx`;
+  XLSX.writeFile(wb, fn, {bookType:'xlsx', type:'binary', cellStyles:true});
+}
+
+dots();
+</script>
